@@ -9,6 +9,10 @@ const PATHS = {
   left: "m15 5-7 7 7 7",
   right: "m9 5 7 7-7 7",
   clock: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 7.5V12l3 2",
+  camera: "M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+  upload: "M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4.5 15v4.5h15V15",
+  close: "M6.5 6.5l11 11M17.5 6.5l-11 11",
+  plus: "M12 5v14M5 12h14",
 } as const;
 
 export type IconName = keyof typeof PATHS;

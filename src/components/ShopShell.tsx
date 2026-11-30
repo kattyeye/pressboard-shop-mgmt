@@ -24,7 +24,7 @@ export function ShopShell({
       <div className="flex min-h-[calc(100vh-12px)] flex-wrap">
         <nav
           aria-label="Main"
-          className="flex flex-[1_1_220px] flex-col gap-4 border-r border-line bg-white px-3.5 py-5"
+          className="flex flex-[1_1_220px] flex-col gap-3 border-b border-line bg-white px-3.5 py-3 sm:gap-4 sm:border-r sm:border-b-0 sm:py-5"
         >
           <div className="flex items-center gap-2.5 px-1.5">
             <span
@@ -33,7 +33,13 @@ export function ShopShell({
             >
               {initials(org.name)}
             </span>
-            <span className="text-[17px] leading-tight font-bold">{org.name}</span>
+            <span className="min-w-0 flex-1 text-[17px] leading-tight font-bold">{org.name}</span>
+            {/* On a phone the footer is hidden, so sign out lives up here */}
+            <form action={signOut} className="sm:hidden">
+              <button type="submit" className="min-h-11 px-1 text-sm font-semibold text-brand-text underline">
+                Sign out
+              </button>
+            </form>
           </div>
           <Link
             href="/intake"
@@ -43,17 +49,17 @@ export function ShopShell({
             Scan work order
           </Link>
           <ul className="flex flex-wrap gap-0.5">
-            <li className="flex-[1_1_170px]">
+            <li className="flex-[1_1_90px] sm:flex-[1_1_170px]">
               <NavLink href="/today" icon="home">Today</NavLink>
             </li>
-            <li className="flex-[1_1_170px]">
+            <li className="flex-[1_1_90px] sm:flex-[1_1_170px]">
               <NavLink href="/orders" icon="orders">Orders</NavLink>
             </li>
-            <li className="flex-[1_1_170px]">
+            <li className="flex-[1_1_90px] sm:flex-[1_1_170px]">
               <NavLink href="/calendar" icon="calendar">Calendar</NavLink>
             </li>
           </ul>
-          <div className="mt-auto flex flex-col gap-1 border-t border-line px-2 pt-3 text-[13px] text-muted">
+          <div className="mt-auto hidden flex-col gap-1 border-t border-line px-2 pt-3 text-[13px] text-muted sm:flex">
             <p>
               Signed in as {name}, {ROLE_LABEL[role]}
             </p>
