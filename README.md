@@ -89,6 +89,23 @@ local Supabase in Docker instead, so nothing reaches the live database:
    publishable key that `supabase start` prints, plus `NEXT_PUBLIC_DEMO_PASSWORD`.
    `next dev` reads it before `.env.local`, so the dev server uses the local stack.
 
+## Work order reader (milestone 2)
+
+Scanned or uploaded work orders are read by Claude (`claude-opus-5-5`) into a
+draft order that a person checks before it becomes an order
+(`src/lib/intake`, `src/app/(shop)/intake`). It needs `ANTHROPIC_API_KEY` on
+the server; without it, scans upload fine and can be filled in by hand.
+
+To measure accuracy, render the sample work orders and run the check (a few
+cents per work order):
+
+    node scripts/work-orders/render.mjs
+    npx tsx --conditions=react-server scripts/work-orders/eval.mts
+
+Add real dealer work orders to `scripts/work-orders/fixtures.mjs` as they
+come in. `vercel.json` keeps the `milestone-2` branch from deploying while
+the live demo is in review.
+
 ## Code map
 
 - `src/app/(shop)`: owner and staff screens and their server actions

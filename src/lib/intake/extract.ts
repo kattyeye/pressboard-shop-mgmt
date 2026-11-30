@@ -21,7 +21,7 @@ How to read:
 type Hint = { customer_id: string | null; field: string; extracted: unknown; corrected: unknown };
 
 /** The dealers this shop works with, and what reviewers have corrected on each one's forms. */
-function shopSection(dealers: DealerOption[], hints: Hint[]): string {
+export function shopSection(dealers: DealerOption[], hints: Hint[]): string {
   const lines = ["Dealers this shop works with (use the name as printed on the form):"];
   for (const d of dealers) lines.push(`- ${d.name} (${d.short_name})`);
   const scalar = hints.filter((h) => typeof h.corrected === "string" && typeof h.extracted === "string");
@@ -35,7 +35,7 @@ function shopSection(dealers: DealerOption[], hints: Hint[]): string {
   return lines.join("\n");
 }
 
-type Page = { data: Buffer; type: string };
+export type Page = { data: Buffer; type: string };
 
 async function loadPages(supabase: SupabaseClient, files: IntakeFile[]): Promise<Page[]> {
   return Promise.all(
@@ -57,7 +57,7 @@ async function loadPages(supabase: SupabaseClient, files: IntakeFile[]): Promise
 
 export class ReaderError extends Error {}
 
-async function readWorkOrder(pages: Page[], system: string, today: string) {
+export async function readWorkOrder(pages: Page[], system: string, today: string) {
   if (!process.env.ANTHROPIC_API_KEY) {
     throw new ReaderError("The work order reader isn’t switched on yet: the Anthropic API key is missing.");
   }
