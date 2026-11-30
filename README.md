@@ -75,6 +75,20 @@ Run these in order. Dates are relative to the day they run.
 | jamie@example.com | Staff |
 | marcus@example.com (Baker's), dana@example.com (First Team) | Sales rep |
 
+## Local development (no live data touched)
+
+The live demo runs on the production Supabase project. New work runs against a
+local Supabase in Docker instead, so nothing reaches the live database:
+
+1. Start Docker, then the local stack (images come from Docker Hub):
+   `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io npx supabase start`
+   It applies every migration and loads `demo_data.sql` and `demo_history.sql`.
+2. Add the demo sign-ins: run `demo_users.template.sql` with your demo password
+   against `postgresql://postgres:postgres@127.0.0.1:54322/postgres`.
+3. Create `.env.development.local` (git-ignored) with the local API URL and
+   publishable key that `supabase start` prints, plus `NEXT_PUBLIC_DEMO_PASSWORD`.
+   `next dev` reads it before `.env.local`, so the dev server uses the local stack.
+
 ## Code map
 
 - `src/app/(shop)`: owner and staff screens and their server actions
