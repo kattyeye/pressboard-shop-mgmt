@@ -57,11 +57,17 @@ async function loadPages(supabase: SupabaseClient, files: IntakeFile[]): Promise
 
 export class ReaderError extends Error {}
 
+/** ANTHROPIC_API_KEY on Vercel; CLAUDE_API_KEY in Claude Code cloud sessions. */
+export function anthropicApiKey(): string | undefined {
+  return process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || undefined;
+}
+
 export async function readWorkOrder(pages: Page[], system: string, today: string) {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  const apiKey = anthropicApiKey();
+  if (!apiKey) {
     throw new ReaderError("The work order reader isn’t switched on yet: the Anthropic API key is missing.");
   }
-  const client = new Anthropic();
+  const client = new Anthropic({ apiKey });
   const content: Anthropic.Beta.BetaContentBlockParam[] = pages.map((p) =>
     p.type === "application/pdf"
       ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: p.data.toString("base64") } }

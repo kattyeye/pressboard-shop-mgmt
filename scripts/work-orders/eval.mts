@@ -6,11 +6,11 @@
 //   node scripts/work-orders/render.mjs
 //   npx tsx --conditions=react-server scripts/work-orders/eval.mts
 //
-// Needs ANTHROPIC_API_KEY. Each work order is one Claude request (a few cents).
+// Needs ANTHROPIC_API_KEY (or CLAUDE_API_KEY). Each work order is one Claude request (a few cents).
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { checkDraft, readerFlags } from "../../src/lib/intake/checks";
-import { readWorkOrder, shopSection, type Page } from "../../src/lib/intake/extract";
+import { anthropicApiKey, readWorkOrder, shopSection, type Page } from "../../src/lib/intake/extract";
 import { draftFromExtraction, matchDealer, type DealerOption } from "../../src/lib/intake/match";
 
 const OUT = path.join(process.cwd(), "scripts/work-orders/out");
@@ -36,8 +36,8 @@ type Expected = {
 
 const norm = (s: string | null | undefined) => (s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.error("ANTHROPIC_API_KEY is not set. Add it to the environment and run again.");
+if (!anthropicApiKey()) {
+  console.error("Neither ANTHROPIC_API_KEY nor CLAUDE_API_KEY is set. Add it to the environment and run again.");
   process.exit(1);
 }
 if (!existsSync(OUT)) {

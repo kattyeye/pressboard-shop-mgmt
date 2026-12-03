@@ -94,7 +94,8 @@ local Supabase in Docker instead, so nothing reaches the live database:
 Scanned or uploaded work orders are read by Claude (`claude-opus-5-5`) into a
 draft order that a person checks before it becomes an order
 (`src/lib/intake`, `src/app/(shop)/intake`). It needs `ANTHROPIC_API_KEY` on
-the server; without it, scans upload fine and can be filled in by hand.
+the server, or `CLAUDE_API_KEY` (the name Claude Code cloud sessions use);
+without either, scans upload fine and can be filled in by hand.
 
 To measure accuracy, render the sample work orders and run the check (a few
 cents per work order):
